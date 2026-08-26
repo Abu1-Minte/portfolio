@@ -25,18 +25,37 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 });
 
 // ===== CONTACT FORM =====
-document.getElementById('contactForm').addEventListener('submit', (e) => {
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type=submit]');
-  btn.textContent = 'Message Sent! ✅';
-  btn.style.opacity = '0.7';
+  const form = e.target;
+  const btn = form.querySelector('button[type=submit]');
+  const status = document.getElementById('formStatus');
   btn.disabled = true;
-  setTimeout(() => {
+  btn.style.opacity = '0.7';
+  btn.textContent = 'Sending...';
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+    });
+    if (!res.ok) throw new Error('Request failed');
+    btn.textContent = 'Message Sent! ✅';
+    status.textContent = "Thanks — I'll get back to you soon.";
+    status.style.color = 'var(--teal)';
+    form.reset();
+  } catch (err) {
     btn.textContent = 'Send Message ✉️';
-    btn.style.opacity = '1';
+    status.textContent = 'Something went wrong — please email me directly instead.';
+    status.style.color = '#f87171';
+  } finally {
     btn.disabled = false;
-    e.target.reset();
-  }, 3000);
+    btn.style.opacity = '1';
+    setTimeout(() => {
+      if (btn.textContent.includes('Sent')) btn.textContent = 'Send Message ✉️';
+    }, 3000);
+  }
 });
 
 // ===== FADE IN ON SCROLL =====

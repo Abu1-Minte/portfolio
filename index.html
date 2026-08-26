@@ -4,6 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mintesnot Beyene – Senior Software Developer</title>
+    <meta
+      name="description"
+      content="Mintesnot Beyene — Senior Spring Boot & Angular specialist building secure, scalable enterprise systems. Currently engineering fintech platforms at Awash Bank, Addis Ababa."
+    />
+    <meta name="author" content="Mintesnot Beyene" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mintesnot Beyene – Senior Software Developer" />
+    <meta
+      property="og:description"
+      content="Senior Spring Boot & Angular specialist building secure, scalable enterprise systems. Currently engineering fintech platforms at Awash Bank, Addis Ababa."
+    />
+    <meta property="og:url" content="https://abu1-minte.github.io/portfolio" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Mintesnot Beyene – Senior Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Senior Spring Boot & Angular specialist building secure, scalable enterprise systems."
+    />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e91e8c'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='url(%23g)'%3EMB%3C/text%3E%3C/svg%3E"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -76,7 +102,7 @@
           <div class="badge badge-1">Spring Boot</div>
           <div class="badge badge-2">Angular</div>
           <div class="badge badge-3">React</div>
-          <div class="badge badge-3">Microservices</div>
+          <div class="badge badge-4">Microservices</div>
         </div>
       </div>
       <div class="scroll-hint">
@@ -409,27 +435,36 @@
               >
             </div>
           </div>
-          <form class="contact-form" id="contactForm">
+          <form
+            class="contact-form"
+            id="contactForm"
+            action="https://formsubmit.co/ajax/mintesnotbeyene.abu@gmail.com"
+            method="POST"
+          >
+            <input type="hidden" name="_subject" value="New portfolio contact form message" />
+            <input type="hidden" name="_captcha" value="false" />
             <div class="form-row">
               <div class="form-group">
                 <label>Your Name</label>
-                <input type="text" placeholder="John Doe" required />
+                <input type="text" name="name" placeholder="John Doe" required />
               </div>
               <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" placeholder="john@example.com" required />
+                <input type="email" name="email" placeholder="john@example.com" required />
               </div>
             </div>
             <div class="form-group">
               <label>Subject</label>
               <input
                 type="text"
+                name="subject"
                 placeholder="Project inquiry, collaboration..."
               />
             </div>
             <div class="form-group">
               <label>Message</label>
               <textarea
+                name="message"
                 rows="5"
                 placeholder="Tell me about your project..."
                 required
@@ -438,6 +473,7 @@
             <button type="submit" class="btn-primary btn-full">
               Send Message ✉️
             </button>
+            <p class="form-status" id="formStatus"></p>
           </form>
         </div>
       </div>
